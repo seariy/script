@@ -1,7 +1,7 @@
 ##################################################
-######      WN552R1-KVR    测试正常          ######
+######      WN583A6-KVR    测试正常          ######
 ##################################################
-name: Build WN552R1-KVR
+name: Build WN583A6-keke1023
 
 on: 
   workflow_dispatch:
@@ -68,17 +68,11 @@ jobs:
         sed -i 's/192.168.1.1/192.168.10.1/g' /opt/rt-n56u/trunk/user/www/n56u_ribbon_fixed/general.js
 
         #echo "修改 网口顺序"
-        sed -i "s/WAN=4/WAN=0/g" /opt/rt-n56u/trunk/configs/boards/WN552R1/kernel-3.4.x-5.0.config
-        sed -i "s/LAN1=3/LAN1=1/g" /opt/rt-n56u/trunk/configs/boards/WN552R1/kernel-3.4.x-5.0.config
-        sed -i "s/LAN2=2/LAN2=2/g" /opt/rt-n56u/trunk/configs/boards/WN552R1/kernel-3.4.x-5.0.config
-        sed -i "s/LAN3=1/LAN3=3/g" /opt/rt-n56u/trunk/configs/boards/WN552R1/kernel-3.4.x-5.0.config
-        sed -i "s/LAN4=0/LAN4=4/g" /opt/rt-n56u/trunk/configs/boards/WN552R1/kernel-3.4.x-5.0.config
-
-        #sed -i "s/WAN=4/WAN=0/g" /opt/rt-n56u/trunk/configs/boards/JCG-836PRO/kernel-3.4.x.config
-        #sed -i "s/LAN1=3/LAN1=1/g" /opt/rt-n56u/trunk/configs/boards/JCG-836PRO/kernel-3.4.x.config
-        #sed -i "s/LAN2=2/LAN2=2/g" /opt/rt-n56u/trunk/configs/boards/JCG-836PRO/kernel-3.4.x.config
-        #sed -i "s/LAN3=1/LAN3=3/g" /opt/rt-n56u/trunk/configs/boards/JCG-836PRO/kernel-3.4.x.config
-        #sed -i "s/LAN4=0/LAN4=4/g" /opt/rt-n56u/trunk/configs/boards/JCG-836PRO/kernel-3.4.x.config
+        sed -i "s/WAN=4/WAN=0/g" /opt/rt-n56u/trunk/configs/boards/WN583A6/kernel-3.4.x-5.0.config
+        sed -i "s/LAN1=3/LAN1=1/g" /opt/rt-n56u/trunk/configs/boards/WN583A6/kernel-3.4.x-5.0.config
+        sed -i "s/LAN2=2/LAN2=2/g" /opt/rt-n56u/trunk/configs/boards/WN583A6/kernel-3.4.x-5.0.config
+        sed -i "s/LAN3=1/LAN3=3/g" /opt/rt-n56u/trunk/configs/boards/WN583A6/kernel-3.4.x-5.0.config
+        sed -i "s/LAN4=0/LAN4=4/g" /opt/rt-n56u/trunk/configs/boards/WN583A6/kernel-3.4.x-5.0.config
 
         #echo "默认设置为 AP模式"
         #echo "#define BOARD_ROLE_REPEATER	1" >> /opt/rt-n56u/trunk/configs/boards/WN552R1/board.h
@@ -96,7 +90,7 @@ jobs:
         
     - name: Build Firmware
       env:
-        TNAME: WN552R1
+        TNAME: WN583A6
         KERNEL: 3.4
       run: |
         cd /opt/rt-n56u/trunk
@@ -109,7 +103,7 @@ jobs:
         #########################################################################################
         sudo ./clear_tree
         sudo ./build_firmware_modify $TNAME 0
-        sudo mv -f images/*.trx /opt/images/WN552R1_3.4.3.9-099-KVR.trx
+        sudo mv -f images/*.trx /opt/images/WN583A6_3.4.3.9-099-KVR.trx
         cp -f .config /opt/images/${TNAME}.config
         echo "time=$(date '+%Y-%m-%d_%H%M')" >> $GITHUB_ENV
         echo "date=$(date '+%Y-%m-%d')" >> $GITHUB_ENV
@@ -117,7 +111,7 @@ jobs:
     - name : Upload packages
       uses: actions/upload-artifact@master
       with:
-        name: WN552R1_3.4-KVR_${{ env.time }}
+        name: WN583A6_3.4-KVR_${{ env.time }}
         path: /opt/images
 
     - name: Release
@@ -125,7 +119,7 @@ jobs:
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         body: | 
-                - WN552R1-KVR  默认AP模式
+                - WN583A6-KVR
                
-        tag_name: WN552R1_3.4_KVR
+        tag_name: WN583A6_3.4_KVR
         files: /opt/images/*.zip
