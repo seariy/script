@@ -1,7 +1,7 @@
 ##################################################
-######      WN552k-KVR    测试正常          ######
+######      WN552k1-KVR    测试正常          ######
 ##################################################
-name: Build WN552k-keke1023
+name: Build WN5521k-keke1023
 
 on: 
   workflow_dispatch:
@@ -47,12 +47,12 @@ jobs:
 
         ######### 修改配置文件 ###################################################################
         
-        #sed -i "s/CONFIG_FIRMWARE_ENABLE_IPV6=y/CONFIG_FIRMWARE_ENABLE_IPV6=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
-        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_SMBD36=y/CONFIG_FIRMWARE_INCLUDE_SMBD36=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
-        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_SFTP=y/CONFIG_FIRMWARE_INCLUDE_SFTP=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
-        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_FFMPEG_NEW=y/CONFIG_FIRMWARE_INCLUDE_FFMPEG_NEW=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
-        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_NAPT66=y/CONFIG_FIRMWARE_INCLUDE_NAPT66=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
-        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_VLMCSD=y/CONFIG_FIRMWARE_INCLUDE_VLMCSD=n/g" /opt/rt-n56u//trunk/configs/templates/WN552R1.config
+        #sed -i "s/CONFIG_FIRMWARE_ENABLE_IPV6=y/CONFIG_FIRMWARE_ENABLE_IPV6=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
+        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_SMBD36=y/CONFIG_FIRMWARE_INCLUDE_SMBD36=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
+        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_SFTP=y/CONFIG_FIRMWARE_INCLUDE_SFTP=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
+        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_FFMPEG_NEW=y/CONFIG_FIRMWARE_INCLUDE_FFMPEG_NEW=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
+        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_NAPT66=y/CONFIG_FIRMWARE_INCLUDE_NAPT66=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
+        #sed -i "s/CONFIG_FIRMWARE_INCLUDE_VLMCSD=y/CONFIG_FIRMWARE_INCLUDE_VLMCSD=n/g" /opt/rt-n56u//trunk/configs/templates/WN552k1.config
         
         ######### 修改默认参数 ###################################################################
         
@@ -90,7 +90,7 @@ jobs:
         
     - name: Build Firmware
       env:
-        TNAME: WN552k
+        TNAME: WN552k1
         KERNEL: 3.4
       run: |
         cd /opt/rt-n56u/trunk
@@ -103,7 +103,7 @@ jobs:
         #########################################################################################
         sudo ./clear_tree
         sudo ./build_firmware_modify $TNAME 0
-        sudo mv -f images/*.trx /opt/images/WN552k_3.4.3.9-099-KVR.trx
+        sudo mv -f images/*.trx /opt/images/WN552k1_3.4.3.9-099-KVR.trx
         cp -f .config /opt/images/${TNAME}.config
         echo "time=$(date '+%Y-%m-%d_%H%M')" >> $GITHUB_ENV
         echo "date=$(date '+%Y-%m-%d')" >> $GITHUB_ENV
@@ -111,7 +111,7 @@ jobs:
     - name : Upload packages
       uses: actions/upload-artifact@master
       with:
-        name: WN552k_3.4-KVR_${{ env.time }}
+        name: WN552k1_3.4-KVR_${{ env.time }}
         path: /opt/images
 
     - name: Release
@@ -119,7 +119,7 @@ jobs:
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         body: | 
-                - WN552k-KVR
+                - WN552k1-KVR
                
-        tag_name: WN552k_3.4_KVR
+        tag_name: WN552k1_3.4_KVR
         files: /opt/images/*.zip
