@@ -82,7 +82,7 @@ jobs:
 
     - name: Build Firmware
       env:
-        TNAME: WN552K1-KVR
+        TNAME: WN552K1
         KERNEL: 3.4
       run: |
         cd /opt/rt-n56u/trunk
